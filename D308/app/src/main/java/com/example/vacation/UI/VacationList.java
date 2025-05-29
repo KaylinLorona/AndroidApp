@@ -14,9 +14,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.vacation.R;
+import com.example.vacation.database.Repository;
+import com.example.vacation.entities.Excursion;
+import com.example.vacation.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class VacationList extends AppCompatActivity {
+    private Repository repository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,30 +33,41 @@ public class VacationList extends AppCompatActivity {
             return insets;
         });
 
-        FloatingActionButton fab=findViewById(R.id.floatingActionButton);
+        FloatingActionButton fab = findViewById(R.id.floatingActionButton);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent=new Intent(VacationList.this, VacationDetails.class);
+                Intent intent = new Intent(VacationList.this, VacationDetails.class);
                 startActivity(intent);
             }
         });
 
         System.out.println(getIntent().getStringExtra("test"));
     }
+
     //Make menu show up
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_vacation_list, menu);
         return true;
     }
+
     //Do things in the menu
-    public boolean onOptionsItemSelected(MenuItem item){
-        if(item.getItemId() == R.id.mysample) {
-            Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_SHORT).show();
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.mysample) {
+            repository = new Repository(getApplication());
+            // Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_SHORT).show();
+            //Adding a Vacation to DB by pressing the Add Sample Code button in the menu
+            Vacation vacation = new Vacation(0, "New York", "Marriott", "2025/7/4", "2025/8/5");
+            repository.insert(vacation);
+
+            //Adding a Excursion to DB by pressing the Add Sample Code button in the menu
+            Excursion excursion = new Excursion(0, "Time Square", 100, 2);
+            repository.insert(excursion);
+
             return true;
         }
-        if(item.getItemId()==android.R.id.home) {
+        if (item.getItemId() == android.R.id.home) {
             this.finish();
             return true;
         }
