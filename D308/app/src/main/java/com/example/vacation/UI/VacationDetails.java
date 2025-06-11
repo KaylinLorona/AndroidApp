@@ -41,6 +41,8 @@ public class VacationDetails extends AppCompatActivity {
     Repository repository;
     Vacation currentVacation;
     int numExcursions;
+    ExcursionAdapter excursionAdapter;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,7 +55,7 @@ public class VacationDetails extends AppCompatActivity {
             return insets;
         });
 
-        FloatingActionButton fab=findViewById(R.id.floatingActionButton2);
+        FloatingActionButton fab = findViewById(R.id.floatingActionButton2);
 
         editName = findViewById(R.id.location);
         editHotel = findViewById(R.id.hotelName);
@@ -74,16 +76,21 @@ public class VacationDetails extends AppCompatActivity {
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent=new Intent(VacationDetails.this, ExcursionDetails.class);
+                Intent intent = new Intent(VacationDetails.this, ExcursionDetails.class);
+                intent.putExtra("vacID", vacationID);  // pass the current vacation ID
                 startActivity(intent);
             }
         });
 
         RecyclerView recyclerView = findViewById(R.id.excursionrecyclerview);
         repository = new Repository(getApplication());
-        final ExcursionAdapter excursionAdapter = new ExcursionAdapter(this);
+        excursionAdapter = new ExcursionAdapter(this);
         recyclerView.setAdapter(excursionAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
         List<Excursion> filteredExcursions = new ArrayList<>();
         for (Excursion e : repository.getmALLEXCURSIONS()) {
             if (e.getVacationID() == vacationID) filteredExcursions.add(e);
@@ -96,6 +103,7 @@ public class VacationDetails extends AppCompatActivity {
         return true;
     }
     public boolean onOptionsItemSelected(MenuItem item) {
+
         if(item.getItemId() == R.id.vacationsave) {
             Vacation vacation;
             if (vacationID == -1) {
@@ -135,5 +143,6 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         return true;
+
     }
 }

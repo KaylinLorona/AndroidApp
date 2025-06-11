@@ -23,6 +23,7 @@
         android:id="@+id/recyclerview"
         android:layout_width="409dp"
         android:layout_height="670dp"
+        android:padding="16dp"
         tools:layout_editor_absoluteX="1dp"
         tools:layout_editor_absoluteY="1dp"
         app:layout_constraintLeft_toLeftOf="parent"

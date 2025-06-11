@@ -23,6 +23,9 @@ public class Vacation {
     public int getVacationID() {
         return vacationID;
     }
+    public String toString() {
+        return vacationName;
+    }
 
     public void setVacationID(int vacationID) {
         this.vacationID = vacationID;
