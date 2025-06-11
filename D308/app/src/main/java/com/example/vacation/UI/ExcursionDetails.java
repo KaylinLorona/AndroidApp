@@ -95,12 +95,16 @@ public class ExcursionDetails extends AppCompatActivity {
             public void onClick(View v) {
                 Date date;
                 String info = editDate.getText().toString();
-                if(info.equals("")) info = "02/10/2022";
-                try {
-                    myCalendarStart.setTime(sdf.parse(info));
-                } catch (ParseException e) {
-                    e.printStackTrace();
+                if(!info.equals("")) {// info = "02/10/2022";
+                    try {
+                        myCalendarStart.setTime(sdf.parse(info));
+                    } catch (ParseException e) {
+                        e.printStackTrace();
+                    }
                 }
+                else {
+                    myCalendarStart.setTime(Calendar.getInstance().getTime());
+                    }
                 new DatePickerDialog(ExcursionDetails.this, startDate, myCalendarStart.get(Calendar.YEAR), myCalendarStart.get(Calendar.MONTH), myCalendarStart.get(Calendar.DAY_OF_MONTH)).show();
             }
         });
