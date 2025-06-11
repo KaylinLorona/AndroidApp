@@ -57,11 +57,12 @@ public class ExcursionDetails extends AppCompatActivity {
        // });
 
         repository = new Repository(getApplication());
-
+        name = getIntent().getStringExtra("name");
         editName = findViewById(R.id.excursionName);
         editName.setText(name);
         excursionId = getIntent().getIntExtra("id", -1);
         vacID = getIntent().getIntExtra("vacID", -1);
+        editVacID = findViewById(R.id.vacationId);
         editNote = findViewById(R.id.note);
         editDate = findViewById(R.id.date);
         String myFormat = "MM/dd/yy";
