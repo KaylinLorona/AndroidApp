@@ -6,6 +6,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -38,6 +39,8 @@ public class VacationDetails extends AppCompatActivity {
     EditText editVacationStartDate;
     EditText editVacationEndDate;
     Repository repository;
+    Vacation currentVacation;
+    int numExcursions;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -108,6 +111,29 @@ public class VacationDetails extends AppCompatActivity {
                 this.finish();
             }
         }
+
+        if (item.getItemId() == R.id.vacationdelete) {
+            for (Vacation vac:repository.getmALLVacations()) {
+                if (vac.getVacationID() == vacationID) {
+                    currentVacation = vac;
+                }
+            }
+            numExcursions = 0;
+            for (Excursion excursion: repository.getmALLEXCURSIONS()) {
+                if (excursion.getVacationID() == vacationID) {
+                    ++numExcursions;
+                }
+            }
+            if(numExcursions == 0) {
+                repository.delete(currentVacation);
+                Toast.makeText(VacationDetails.this, currentVacation.getVacationName() + " was deleted", Toast.LENGTH_LONG).show();
+                VacationDetails.this.finish();
+            }
+            else {
+            Toast.makeText(VacationDetails.this, "Can't delete a vacation with excursions.", Toast.LENGTH_LONG).show();
+            }
+        }
+
         return true;
     }
 }
