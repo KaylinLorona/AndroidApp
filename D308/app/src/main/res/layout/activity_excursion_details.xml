@@ -35,13 +35,13 @@
                     android:layout_height="wrap_content"/>
             </androidx.appcompat.widget.LinearLayoutCompat>
 
-
+<!--
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <TextView
+               <TextView
                     android:layout_margin="2dp"
                     android:layout_width="200dp"
                     android:layout_height="wrap_content"
@@ -50,9 +50,9 @@
                 <EditText
                     android:id="@+id/vacationId"
                     android:layout_width="200dp"
-                    android:layout_height="wrap_content"/>
+                   android:layout_height="wrap_content"/>
             </androidx.appcompat.widget.LinearLayoutCompat>
-
+-->
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
