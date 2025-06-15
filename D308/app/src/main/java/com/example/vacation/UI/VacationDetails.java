@@ -236,6 +236,23 @@ public class VacationDetails extends AppCompatActivity {
             }
         }
 
+        if (item.getItemId() == R.id.share) {
+            String shareText = "Vacation Details:\n" +
+                    "Location: " + editName.getText().toString() + "\n" +
+                    "Hotel: " + editHotel.getText().toString() + "\n" +
+                    "Start Date: " + editVacationStartDate.getText().toString() + "\n" +
+                    "End Date: " + editVacationEndDate.getText().toString();
+
+            Intent sendIntent = new Intent();
+            sendIntent.setAction(Intent.ACTION_SEND);
+            sendIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+            sendIntent.setType("text/plain");
+
+            Intent shareIntent = Intent.createChooser(sendIntent, "Share vacation via");
+            startActivity(shareIntent);
+        }
+
+
         if (item.getItemId() == R.id.vacationstartalert) {
             String dateFromScreen = editVacationStartDate.getText().toString();
             String vacationName = editName.getText().toString();
