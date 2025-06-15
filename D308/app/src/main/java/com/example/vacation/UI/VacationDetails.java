@@ -1,10 +1,12 @@
 package com.example.vacation.UI;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -21,10 +23,14 @@ import com.example.vacation.database.Repository;
 import com.example.vacation.entities.Excursion;
 import com.example.vacation.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.textfield.TextInputLayout;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class VacationDetails extends AppCompatActivity {
 
@@ -42,6 +48,10 @@ public class VacationDetails extends AppCompatActivity {
     Vacation currentVacation;
     int numExcursions;
     ExcursionAdapter excursionAdapter;
+    DatePickerDialog.OnDateSetListener vacationStartDate;
+    DatePickerDialog.OnDateSetListener vacationEndDate;
+    final Calendar myCalendarStart = Calendar.getInstance();
+    final Calendar myCalendarEnd = Calendar.getInstance();
 
 
     @Override
@@ -72,6 +82,68 @@ public class VacationDetails extends AppCompatActivity {
         editHotel.setText(hotel);
         editVacationStartDate.setText(startDate);
         editVacationEndDate.setText(endDate);
+
+        String myFormat = "MM/dd/yy"; // same format as ExcursionDetails
+        SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+
+// Start date picker
+        vacationStartDate = new DatePickerDialog.OnDateSetListener() {
+            @Override
+            public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                myCalendarStart.set(Calendar.YEAR, year);
+                myCalendarStart.set(Calendar.MONTH, month);
+                myCalendarStart.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+                editVacationStartDate.setText(sdf.format(myCalendarStart.getTime()));
+            }
+        };
+
+        editVacationStartDate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String info = editVacationStartDate.getText().toString();
+                if (!info.equals("")) {
+                    try {
+                        myCalendarStart.setTime(sdf.parse(info));
+                    } catch (ParseException e) {
+                        e.printStackTrace();
+                    }
+                }
+                new DatePickerDialog(VacationDetails.this, vacationStartDate,
+                        myCalendarStart.get(Calendar.YEAR),
+                        myCalendarStart.get(Calendar.MONTH),
+                        myCalendarStart.get(Calendar.DAY_OF_MONTH)).show();
+            }
+        });
+
+// End date picker
+        vacationEndDate = new DatePickerDialog.OnDateSetListener() {
+            @Override
+            public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                myCalendarEnd.set(Calendar.YEAR, year);
+                myCalendarEnd.set(Calendar.MONTH, month);
+                myCalendarEnd.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+                editVacationEndDate.setText(sdf.format(myCalendarEnd.getTime()));
+            }
+        };
+
+        editVacationEndDate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String info = editVacationEndDate.getText().toString();
+                if (!info.equals("")) {
+                    try {
+                        myCalendarEnd.setTime(sdf.parse(info));
+                    } catch (ParseException e) {
+                        e.printStackTrace();
+                    }
+                }
+                new DatePickerDialog(VacationDetails.this, vacationEndDate,
+                        myCalendarEnd.get(Calendar.YEAR),
+                        myCalendarEnd.get(Calendar.MONTH),
+                        myCalendarEnd.get(Calendar.DAY_OF_MONTH)).show();
+            }
+        });
+
 
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -105,6 +177,25 @@ public class VacationDetails extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
 
         if(item.getItemId() == R.id.vacationsave) {
+            String start = editVacationStartDate.getText().toString();
+            String end = editVacationEndDate.getText().toString();
+            String myFormat = "MM/dd/yy";
+            SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+            Date startDateParsed;
+            Date endDateParsed;
+
+            try {
+                startDateParsed = sdf.parse(start);
+                endDateParsed = sdf.parse(end);
+                if (endDateParsed.before(startDateParsed)) {
+                    Toast.makeText(this, "End date must be after start date.", Toast.LENGTH_LONG).show();
+                    return true;
+                }
+            } catch (ParseException e) {
+                Toast.makeText(this, "Invalid date format. Use MM/dd/yy.", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+
             Vacation vacation;
             if (vacationID == -1) {
                 if (repository.getmALLVacations().size() == 0) vacationID = 1;
