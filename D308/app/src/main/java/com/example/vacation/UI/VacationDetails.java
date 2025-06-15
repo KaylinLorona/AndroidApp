@@ -1,6 +1,9 @@
 package com.example.vacation.UI;
 
+import android.app.AlarmManager;
 import android.app.DatePickerDialog;
+import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -232,6 +235,47 @@ public class VacationDetails extends AppCompatActivity {
             Toast.makeText(VacationDetails.this, "Can't delete a vacation with excursions.", Toast.LENGTH_LONG).show();
             }
         }
+
+        if (item.getItemId() == R.id.vacationstartalert) {
+            String dateFromScreen = editVacationStartDate.getText().toString();
+            String vacationName = editName.getText().toString();
+            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yy", Locale.US);
+            Date myDate;
+            try {
+                myDate = sdf.parse(dateFromScreen);
+            } catch (ParseException e) {
+                Toast.makeText(this, "Invalid start date format.", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+            long trigger = myDate.getTime();
+            Intent intent = new Intent(VacationDetails.this, MyReceiver.class);
+            intent.putExtra("key", "Vacation \"" + vacationName + "\" starts today!");
+            PendingIntent sender = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
+            AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, sender);
+            Toast.makeText(this, "Start alert set for " + vacationName, Toast.LENGTH_SHORT).show();
+        }
+
+        if (item.getItemId() == R.id.vacationendalert) {
+            String dateFromScreen = editVacationEndDate.getText().toString();
+            String vacationName = editName.getText().toString();
+            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yy", Locale.US);
+            Date myDate;
+            try {
+                myDate = sdf.parse(dateFromScreen);
+            } catch (ParseException e) {
+                Toast.makeText(this, "Invalid end date format.", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+            long trigger = myDate.getTime();
+            Intent intent = new Intent(VacationDetails.this, MyReceiver.class);
+            intent.putExtra("key", "Vacation \"" + vacationName + "\" ends today.");
+            PendingIntent sender = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
+            AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, sender);
+            Toast.makeText(this, "End alert set for " + vacationName, Toast.LENGTH_SHORT).show();
+        }
+
 
         return true;
 
