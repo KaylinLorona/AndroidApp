@@ -14,6 +14,7 @@ import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -39,10 +40,9 @@ public class ExcursionDetails extends AppCompatActivity {
     String name;
     int vacID;
     int excursionId;
-    Spinner spinner;
+    private Spinner spinner;
 
     EditText editName;
-   // EditText editVacID;
     EditText editNote;
     TextView editDate;
 
@@ -54,11 +54,7 @@ public class ExcursionDetails extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_excursion_details);
-        //ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-        // Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-        // v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-        //  return insets;
-        // });
+
 
         repository = new Repository(getApplication());
         name = getIntent().getStringExtra("name");
@@ -66,19 +62,15 @@ public class ExcursionDetails extends AppCompatActivity {
         editName.setText(name);
         excursionId = getIntent().getIntExtra("id", -1);
         vacID = getIntent().getIntExtra("vacID", -1);
-        //editVacID = findViewById(R.id.vacationId);
         editNote = findViewById(R.id.note);
         editDate = findViewById(R.id.date);
+        spinner = findViewById(R.id.spinner);
         String myFormat = "MM/dd/yy";
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
 
-        Spinner spinner = findViewById(R.id.spinner);
+
         ArrayList<Vacation> vacationArrayList = new ArrayList<>();
         vacationArrayList.addAll(repository.getmALLVacations());
-        //ArrayList<Vacation> vacationIdList = new ArrayList<>();
-        //for (Vacation vacation : vacationArrayList) {
-        //    vacationIdList.add(vacation.getVacationID());
-        //}
         ArrayAdapter<Vacation> vacationIdAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, vacationArrayList);
         vacationIdAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
@@ -140,9 +132,50 @@ public class ExcursionDetails extends AppCompatActivity {
             this.finish();
             return true;
         }
-        Vacation selectedVacation = (Vacation) spinner.getSelectedItem();
-        int selectedVacID = selectedVacation.getVacationID();
+
         if (item.getItemId() == R.id.excursionsave) {
+            String dateString = editDate.getText().toString().trim();
+
+            String regex = "^\\d{2}/\\d{2}/\\d{2}$";
+            if (!dateString.matches(regex)){
+                Toast.makeText(this, "Dates must be in MM/dd/yy/ format.", Toast.LENGTH_LONG).show();
+                return true;
+            }
+            String myFormat = "MM/dd/yy";
+            SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+            sdf.setLenient(false);
+
+            Date excursionDate;
+            Date vacationStartDate;
+            Date vacationEndDate;
+
+            try {
+                excursionDate = sdf.parse(dateString);
+            } catch (ParseException e) {
+                Toast.makeText(this, "Invalid excursion date format. Use MM/dd/yy.", Toast.LENGTH_LONG).show();
+                return true;
+            }
+            Vacation selectedVacation = (Vacation) spinner.getSelectedItem();
+            if (selectedVacation == null) {
+                Toast.makeText(this, "No Vacation Selected", Toast.LENGTH_LONG).show();
+                return true;
+            }
+
+            try {
+                vacationStartDate = sdf.parse(selectedVacation.getStartDate());
+                vacationEndDate = sdf.parse(selectedVacation.getEndDate());
+            } catch (ParseException e) {
+                Toast.makeText(this, "Vacation date parsing failed.", Toast.LENGTH_LONG).show();
+                return true;
+            }
+
+            if (excursionDate.before(vacationStartDate) || excursionDate.after(vacationEndDate)) {
+                Toast.makeText(this, "Excursion date must be within the vacation period: " + selectedVacation.getStartDate() + " to " + selectedVacation.getEndDate(),
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+
+            int selectedVacID = selectedVacation.getVacationID();
             Excursion excursion;
             if (excursionId == -1) {
                 if (repository.getmALLEXCURSIONS().size() == 0) excursionId = 1;
@@ -179,8 +212,7 @@ public class ExcursionDetails extends AppCompatActivity {
             Date myDate = null;
             try {
                 myDate = sdf.parse(dateFromScreen);
-            }
-            catch (ParseException e) {
+            } catch (ParseException e) {
                 e.printStackTrace();
             }
             Long trigger = myDate.getTime();
@@ -192,6 +224,8 @@ public class ExcursionDetails extends AppCompatActivity {
             return true;
         }
 
-        return super.onOptionsItemSelected(item);
+        return super.
+
+                onOptionsItemSelected(item);
     }
 }
