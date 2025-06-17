@@ -195,35 +195,43 @@ public class ExcursionDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.share) {
-            Intent setIntent = new Intent();
-            setIntent.setAction(Intent.ACTION_SEND);
-            setIntent.putExtra(Intent.EXTRA_TEXT, editNote.getText().toString() + "EXTRA_TEXT");
-            setIntent.putExtra(Intent.EXTRA_TITLE, editNote.getText().toString() + "EXTRA_TEXT");
-            setIntent.setType("text/plain");
-            Intent shareIntent = Intent.createChooser(setIntent, null);
+            String shareText = "Excursion Details:\n" +
+                    "Name: " + editName.getText().toString() + "\n" +
+                    "Date: " + editDate.getText().toString() + "\n" +
+                    "Note: " + editNote.getText().toString();
+
+            Intent sendIntent = new Intent();
+            sendIntent.setAction(Intent.ACTION_SEND);
+            sendIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+            sendIntent.setType("text/plain");
+
+            Intent shareIntent = Intent.createChooser(sendIntent, "Share vacation via");
             startActivity(shareIntent);
-            return true;
         }
 
-        if (item.getItemId() == R.id.notify) {
+        if (item.getItemId() != R.id.notify) {
             String dateFromScreen = editDate.getText().toString();
-            String myFormat = "MM/dd/yy";
-            SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
-            Date myDate = null;
+            String excursionName = editName.getText().toString();
+            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yy", Locale.US);
+            Date myDate;
             try {
                 myDate = sdf.parse(dateFromScreen);
             } catch (ParseException e) {
-                e.printStackTrace();
+                Toast.makeText(this, "Invalid excursion date format.", Toast.LENGTH_SHORT).show();
+                return true;
             }
-            Long trigger = myDate.getTime();
+            long trigger = myDate.getTime();
+
             Intent intent = new Intent(ExcursionDetails.this, MyReceiver.class);
-            intent.putExtra("key", "message I want to see");
+            intent.putExtra("key", "Excursion \"" + excursionName + "\" is today!");
+
             PendingIntent sender = PendingIntent.getBroadcast(ExcursionDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
             AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
             alarmManager.set(AlarmManager.RTC_WAKEUP, trigger, sender);
+
+            Toast.makeText(this, "Alert set for excursion: " + excursionName, Toast.LENGTH_SHORT).show();
             return true;
         }
-
         return super.
 
                 onOptionsItemSelected(item);
