@@ -39,6 +39,7 @@ public class ExcursionDetails extends AppCompatActivity {
     String name;
     int vacID;
     int excursionId;
+    Spinner spinner;
 
     EditText editName;
    // EditText editVacID;
@@ -82,6 +83,15 @@ public class ExcursionDetails extends AppCompatActivity {
         vacationIdAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
         spinner.setAdapter(vacationIdAdapter);
+
+        if (vacID != -1) {
+            for (int i = 0; i < vacationArrayList.size(); i++) {
+                if (vacationArrayList.get(i).getVacationID() == vacID) {
+                    spinner.setSelection(i);
+                    break;
+                }
+            }
+        }
 
         startDate = new DatePickerDialog.OnDateSetListener() {
             @Override
@@ -130,6 +140,8 @@ public class ExcursionDetails extends AppCompatActivity {
             this.finish();
             return true;
         }
+        Vacation selectedVacation = (Vacation) spinner.getSelectedItem();
+        int selectedVacID = selectedVacation.getVacationID();
         if (item.getItemId() == R.id.excursionsave) {
             Excursion excursion;
             if (excursionId == -1) {
@@ -137,12 +149,12 @@ public class ExcursionDetails extends AppCompatActivity {
                 else
                     excursionId = repository.getmALLEXCURSIONS().get(repository.getmALLEXCURSIONS().size() - 1).getExcursionID() + 1;
                 //int selectedVacId = Integer.parseInt(editVacID.getText().toString());
-                excursion = new Excursion(excursionId, editName.getText().toString(), editDate.getText().toString(), vacID);
+                excursion = new Excursion(excursionId, editName.getText().toString(), editDate.getText().toString(), selectedVacID);
                 repository.insert(excursion);
                 this.finish();
             } else {
                 //int selectedVacId = Integer.parseInt(vacID.getText().toString());
-                excursion = new Excursion(excursionId, editName.getText().toString(), editDate.getText().toString(), vacID);
+                excursion = new Excursion(excursionId, editName.getText().toString(), editDate.getText().toString(), selectedVacID);
                 repository.update(excursion);
                 this.finish();
             }

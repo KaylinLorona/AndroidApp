@@ -184,6 +184,14 @@ public class VacationDetails extends AppCompatActivity {
             String end = editVacationEndDate.getText().toString();
             String myFormat = "MM/dd/yy";
             SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+            sdf.setLenient(false);
+
+            String regex = "^\\d{2}/\\d{2}/\\d{2}$";
+            if (!start.matches(regex) || !end.matches(regex)){
+                Toast.makeText(this, "Dates must be in MM/dd/yy/ format.", Toast.LENGTH_LONG).show();
+                return true;
+            }
+
             Date startDateParsed;
             Date endDateParsed;
 
