@@ -30,11 +30,19 @@ public class MainActivity extends AppCompatActivity {
 
         Button button=findViewById(R.id.button);
         button.setOnClickListener(new View.OnClickListener() {
-
             @Override
             public void onClick(View view) {
                 Intent intent=new Intent(MainActivity.this, VacationList.class);
                 intent.putExtra("test", "Information Sent");
+                startActivity(intent);
+            }
+        });
+        Button addVacationButton = findViewById(R.id.addVacationButton);
+        addVacationButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, VacationDetails.class);
+                // No extras needed for new vacation
                 startActivity(intent);
             }
         });
