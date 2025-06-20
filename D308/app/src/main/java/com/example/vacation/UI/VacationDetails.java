@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -68,8 +69,6 @@ public class VacationDetails extends AppCompatActivity {
             return insets;
         });
 
-        FloatingActionButton fab = findViewById(R.id.floatingActionButton2);
-
         editName = findViewById(R.id.location);
         editHotel = findViewById(R.id.hotelName);
         editVacationStartDate = findViewById(R.id.startDate);
@@ -88,6 +87,23 @@ public class VacationDetails extends AppCompatActivity {
 
         String myFormat = "MM/dd/yy"; // same format as ExcursionDetails
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
+
+        Button fab = findViewById(R.id.floatingActionButton2);
+
+        if (vacationID == -1) {
+            fab.setVisibility(View.GONE);
+        } else {
+            fab.setVisibility(View.VISIBLE);
+        }
+
+        fab.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(VacationDetails.this, ExcursionDetails.class);
+                intent.putExtra("vacID", vacationID);  // pass the current vacation ID
+                startActivity(intent);
+            }
+        });
 
 // Start date picker
         vacationStartDate = new DatePickerDialog.OnDateSetListener() {

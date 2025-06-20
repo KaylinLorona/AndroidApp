@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -37,7 +38,7 @@ public class VacationList extends AppCompatActivity {
             return insets;
         });
 
-        FloatingActionButton fab = findViewById(R.id.floatingActionButton);
+        Button fab = findViewById(R.id.buttonAddVacation);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
