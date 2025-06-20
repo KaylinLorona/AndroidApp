@@ -10,6 +10,8 @@ public class Excursion {
     private String excursionName;
     private String excursionDate;
     private int vacationID;
+    private String note;
+
 
     public Excursion(int excursionID, String excursionName, String excursionDate, int vacationID) {
         this.excursionID = excursionID;
@@ -48,5 +50,13 @@ public class Excursion {
 
     public void setVacationID(int vacationID) {
         this.vacationID = vacationID;
+    }
+
+    public String getNote() {
+        return note;
+    }
+
+    public void setNote(String note) {
+        this.note = note;
     }
 }

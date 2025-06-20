@@ -129,6 +129,19 @@ public class ExcursionDetails extends AppCompatActivity {
                 new DatePickerDialog(ExcursionDetails.this, startDate, myCalendarStart.get(Calendar.YEAR), myCalendarStart.get(Calendar.MONTH), myCalendarStart.get(Calendar.DAY_OF_MONTH)).show();
             }
         });
+
+        if (excursionId != -1) {
+            for (Excursion exc : repository.getmALLEXCURSIONS()) {
+                if (exc.getExcursionID() == excursionId) {
+                    // Populate all the existing excursion data
+                    editName.setText(exc.getExcursionName());
+                    editDate.setText(exc.getExcursionDate());
+                    editNote.setText(exc.getNote());
+                    // Optional: also set the spinner if vacID is different
+                    break;
+                }
+            }
+        }
     }
 
     public void updateLabelStart() {
@@ -169,10 +182,12 @@ public class ExcursionDetails extends AppCompatActivity {
                 }
 
                 excursion = new Excursion(excursionId, editName.getText().toString(), editDate.getText().toString(), selectedVacId);
+                excursion.setNote(editNote.getText().toString());
                 repository.insert(excursion);
                 this.finish();
             } else {
                 excursion = new Excursion(excursionId, editName.getText().toString(), editDate.getText().toString(), selectedVacId);
+                excursion.setNote(editNote.getText().toString());
                 repository.update(excursion);
                 this.finish();
             }
