@@ -173,8 +173,50 @@ public class ExcursionDetails extends AppCompatActivity {
             if (selectedPos >= 0 && selectedPos < vacationArrayList.size()) {
                 selectedVacId = vacationArrayList.get(selectedPos).getVacationID();
             } else {
-                // Handle no selection or invalid position as needed
-                // For example, show error or set a default
+                Toast.makeText(this, "Please select a vacation.", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+
+
+            String excursionDateStr = editDate.getText().toString().trim();
+            String regex = "^\\d{2}/\\d{2}/\\d{2}$";
+            if (!excursionDateStr.matches(regex)) {
+                Toast.makeText(this, "Date must be in MM/dd/yy format.", Toast.LENGTH_LONG).show();
+                return true;
+            }
+
+            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yy", Locale.US);
+            sdf.setLenient(false);
+
+            try {
+                Date excursionDate = sdf.parse(excursionDateStr);
+
+                // Find the selected Vacation object
+                Vacation selectedVacation = null;
+                for (Vacation vac : vacationArrayList) {
+                    if (vac.getVacationID() == selectedVacId) {
+                        selectedVacation = vac;
+                        break;
+                    }
+                }
+
+                if (selectedVacation == null) {
+                    Toast.makeText(this, "Selected vacation not found.", Toast.LENGTH_SHORT).show();
+                    return true;
+                }
+
+                Date vacationStart = sdf.parse(selectedVacation.getStartDate());
+                Date vacationEnd = sdf.parse(selectedVacation.getEndDate());
+
+                // Validate excursion date is within vacation dates
+                if (excursionDate.before(vacationStart) || excursionDate.after(vacationEnd)) {
+                    Toast.makeText(this, "Excursion date must be between " + selectedVacation.getStartDate() + " and " + selectedVacation.getEndDate() + ".", Toast.LENGTH_LONG).show();
+                    return true;
+                }
+
+            } catch (ParseException e) {
+                Toast.makeText(this, "Invalid date format.", Toast.LENGTH_SHORT).show();
+                return true;
             }
 
             if (excursionId == -1) {
