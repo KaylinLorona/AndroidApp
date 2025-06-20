@@ -11,6 +11,7 @@ import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -175,6 +176,26 @@ public class ExcursionDetails extends AppCompatActivity {
                 repository.update(excursion);
                 this.finish();
             }
+            return true;
+        }
+
+        if (item.getItemId() == R.id.excursiondelete) {
+            Excursion currentExcursion = null;
+            for (Excursion exc : repository.getmALLEXCURSIONS()) {
+                if (exc.getExcursionID() == excursionId) {
+                    currentExcursion = exc;
+                    break;
+                }
+            }
+
+            if (currentExcursion != null) {
+                repository.delete(currentExcursion);
+                finish();
+            } else {
+                // Optional: show a message if not found
+                Toast.makeText(this, "Excursion not found", Toast.LENGTH_SHORT).show();
+            }
+
             return true;
         }
 
