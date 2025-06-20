@@ -8,89 +8,132 @@
     android:layout_height="match_parent"
     tools:context=".UI.ExcursionDetails">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp">
 
-        <androidx.appcompat.widget.LinearLayoutCompat
+    <ImageView
+        android:id="@+id/exc_details_backgroundImage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/excu_details"
+        android:alpha="0.3"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+    <!-- https://www.pexels.com/photo/person-surfing-416676/ -->
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Excursion Details"
+        android:textColor="#00796B"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:shadowColor="#80000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
+    <ScrollView
+        android:id="@+id/scrollview"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="#99FFFFFF"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="8dp">
 
-            <androidx.appcompat.widget.LinearLayoutCompat
+            <!-- Excursion Name -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
 
                 <TextView
-                    android:layout_margin="2dp"
-                    android:layout_width="200dp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Excursion Name"/>
+                    android:text="Excursion Name"
+                    android:textColor="#00796B"
+                    android:textStyle="bold" />
 
                 <EditText
                     android:id="@+id/excursionName"
-                    android:layout_width="200dp"
-                    android:layout_height="wrap_content"/>
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-<!--
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-               <TextView
-                    android:layout_margin="2dp"
-                    android:layout_width="200dp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Vacation"/>
+                    android:background="@android:drawable/edit_text"
+                    android:textColor="#000000" />
+            </LinearLayout>
 
-                <EditText
-                    android:id="@+id/vacationId"
-                    android:layout_width="200dp"
-                   android:layout_height="wrap_content"/>
-            </androidx.appcompat.widget.LinearLayoutCompat>
--->
-            <androidx.appcompat.widget.LinearLayoutCompat
+            <!-- Notes -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
 
                 <TextView
-                    android:layout_margin="2dp"
-                    android:layout_width="200dp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Notes"/>
+                    android:text="Notes"
+                    android:textColor="#00796B"
+                    android:textStyle="bold" />
 
                 <EditText
                     android:id="@+id/note"
-                    android:layout_width="200dp"
-                    android:layout_height="wrap_content"/>
-            </androidx.appcompat.widget.LinearLayoutCompat>
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:background="@android:drawable/edit_text"
+                    android:textColor="#000000" />
+            </LinearLayout>
 
-            <androidx.appcompat.widget.LinearLayoutCompat
+            <!-- Date -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_margin="2dp"
-                    android:layout_width="200dp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Date"/>
+                    android:text="Date"
+                    android:textColor="#00796B"
+                    android:textStyle="bold" />
 
                 <EditText
                     android:id="@+id/date"
-                    android:layout_width="200dp"
-                    android:layout_height="wrap_content"/>
-            </androidx.appcompat.widget.LinearLayoutCompat>
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:background="@android:drawable/edit_text"
+                    android:textColor="#000000" />
+            </LinearLayout>
 
             <Spinner
                 android:id="@+id/spinner"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-        </androidx.appcompat.widget.LinearLayoutCompat>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@android:drawable/edit_text" />
+
+        </LinearLayout>
     </ScrollView>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

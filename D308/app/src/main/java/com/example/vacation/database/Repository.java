@@ -79,7 +79,7 @@ public class Repository {
     }
 
 
-// EXCURSIONS
+    // EXCURSIONS
     public List<Excursion>getmALLEXCURSIONS() {
         databaseExcutor.execute(() -> {
             mALLEXCURSIONS = mExcursionDAO.getAllExcursions();
