@@ -8,6 +8,6 @@
         android:id="@+id/excursiondelete"/>
     <item android:title="Share Excursion"
         android:id="@+id/share"/>
-    <item android:title="Notify"
+    <item android:title="Set Alert"
         android:id="@+id/notify"/>
 </menu>
