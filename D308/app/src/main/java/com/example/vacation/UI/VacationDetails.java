@@ -229,7 +229,10 @@ public class VacationDetails extends AppCompatActivity {
                 else vacationID = repository.getmALLVacations().get(repository.getmALLVacations().size() -1).getVacationID() +1;
                 vacation = new Vacation(vacationID, editName.getText().toString(), editHotel.getText().toString(), editVacationStartDate.getText().toString(), editVacationEndDate.getText().toString());
                 repository.insert(vacation);
-                this.finish();
+                Intent intent = new Intent(VacationDetails.this, VacationList.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                finish();
             }
             else{
                 vacation = new Vacation(vacationID, editName.getText().toString(), editHotel.getText().toString(), editVacationStartDate.getText().toString(), editVacationEndDate.getText().toString());
