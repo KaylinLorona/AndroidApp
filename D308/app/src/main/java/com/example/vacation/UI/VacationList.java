@@ -78,18 +78,11 @@ public class VacationList extends AppCompatActivity {
 
     //Do things in the menu
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.mysample) {
-            repository = new Repository(getApplication());
-            // Toast.makeText(VacationList.this, "put in sample data", Toast.LENGTH_SHORT).show();
-
-            //Adding a Vacation to DB by pressing the Add Sample Code button in the menu
-            //Vacation vacation = new Vacation(0, "New York", "Marriott", "4/7/2026", "4/10/2026");
-            //repository.insert(vacation);
-
-            //Adding a Excursion to DB by pressing the Add Sample Code button in the menu
-            Excursion excursion = new Excursion(0, "Time Square", "5/5/2027", 2);
-            repository.insert(excursion);
-
+        if (item.getItemId() == R.id.home) {
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
             return true;
         }
         if (item.getItemId() == android.R.id.home) {

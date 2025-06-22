@@ -40,6 +40,7 @@ public class ExcursionDetails extends AppCompatActivity {
     String name;
     int vacID;
     int excursionId;
+    String getTitle;
 
     EditText editName;
     //EditText editVacID;
@@ -249,7 +250,9 @@ public class ExcursionDetails extends AppCompatActivity {
             }
 
             if (currentExcursion != null) {
+                String excursionName = currentExcursion.getExcursionName();
                 repository.delete(currentExcursion);
+                Toast.makeText(this, "Deleted excursion: " + excursionName, Toast.LENGTH_LONG).show();
                 finish();
             } else {
                 // Optional: show a message if not found
