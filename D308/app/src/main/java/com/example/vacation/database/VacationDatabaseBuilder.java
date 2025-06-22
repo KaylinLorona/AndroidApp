@@ -12,7 +12,7 @@ import com.example.vacation.entities.Excursion;
 import com.example.vacation.entities.Vacation;
 
 //Changing Version Number below will reset the Database
-@Database(entities = {Excursion.class, Vacation.class}, version = 2, exportSchema = false)
+@Database(entities = {Excursion.class, Vacation.class}, version = 3, exportSchema = false)
 public abstract class VacationDatabaseBuilder extends RoomDatabase {
     public abstract VacationDAO vacationDAO();
     public abstract ExcursionDAO excursionDAO();
