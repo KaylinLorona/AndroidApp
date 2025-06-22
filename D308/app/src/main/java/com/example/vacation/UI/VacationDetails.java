@@ -264,15 +264,37 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.share) {
-            String shareText = "Vacation Details:\n" +
-                    "Location: " + editName.getText().toString() + "\n" +
-                    "Hotel: " + editHotel.getText().toString() + "\n" +
-                    "Start Date: " + editVacationStartDate.getText().toString() + "\n" +
-                    "End Date: " + editVacationEndDate.getText().toString();
+            StringBuilder shareText = new StringBuilder();
+            shareText.append("Vacation Details:\n")
+                    .append("Location: ").append(editName.getText().toString()).append("\n")
+                    .append("Hotel: ").append(editHotel.getText().toString()).append("\n")
+                    .append("Start Date: ").append(editVacationStartDate.getText().toString()).append("\n")
+                    .append("End Date: ").append(editVacationEndDate.getText().toString()).append("\n\n");
+
+            shareText.append("Excursions:\n");
+
+            List<Excursion> excursionsForVacation = new ArrayList<>();
+            for (Excursion e : repository.getmALLEXCURSIONS()) {
+                if (e.getVacationID() == vacationID) {
+                    excursionsForVacation.add(e);
+                }
+            }
+
+            if (!excursionsForVacation.isEmpty()) {
+                for (Excursion excursion : excursionsForVacation) {
+                    shareText.append("- ")
+                            .append(excursion.getExcursionName()) // excursion title
+                            .append(" (")
+                            .append(excursion.getExcursionDate()) // excursion date
+                            .append(")\n");
+                }
+            } else {
+                shareText.append("No excursions added.");
+            }
 
             Intent sendIntent = new Intent();
             sendIntent.setAction(Intent.ACTION_SEND);
-            sendIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+            sendIntent.putExtra(Intent.EXTRA_TEXT, shareText.toString().trim());
             sendIntent.setType("text/plain");
 
             Intent shareIntent = Intent.createChooser(sendIntent, "Share vacation via");
