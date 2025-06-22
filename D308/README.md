@@ -16,7 +16,7 @@ This app is built using:
 ## Operating the Application
 ### Getting Started
 1. **Launch the app** — You will be greeted by a home page with a button to view the Vacation List or a button to Add a Vacation.
-2. **Vacation List** — Click this button and you will be taken to a list of all vacations.
+2. **Vacation List** — Click this button and you will be taken to a list of all vacations. From here you can select a vacation to view the details and excursions attached or add a new vacation.
 2. **Add a vacation** — Tap the Add Vacation button to be directed to the Vacation Details page. Fill in the vacation's name, hotel, start date, and end date, then hit Save and you will be directed to the Vacation List.
 3. **Edit or delete a vacation** — From the Vacation List page, Tap on any vacation in the list to view its details. Edit the information directly in the vacation the select Save Vacation from the menu. Delete vacation option also present in the menu, however you will be unable to delete if excursions are assigned to the vacation. You will see a **Toast** confirming its removal.
 4. **Add excursions** — From the vacation list, select a vacation to view  Within a vacation’s detail screen, add excursions with their own name, notes and dates. Save excursion from the menu in top right.
